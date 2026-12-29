@@ -1,0 +1,30 @@
+{
+  "name": "tenda",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:cf": "bash scripts/cf-build.sh",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "db:generate": "pnpm --filter @tenda/db db:generate",
+    "db:migrate": "pnpm --filter @tenda/db db:migrate",
+    "db:rls": "pnpm --filter @tenda/db db:rls",
+    "setup:docker": "bash scripts/setup-docker.sh",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

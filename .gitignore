@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.env
+.env.local
+.dev.vars
+dist/
+.next/
+.wrangler/
+.turbo/
+coverage/
+*.tsbuildinfo

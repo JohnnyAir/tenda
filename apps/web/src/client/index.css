@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tenda Design System — "Terminal Pro" (ADR-004)
+ * Format: OKLCH CSS variables compatible with shadcn.io/theme & tweakcn.com.
+ *
+ * Brand Accent: Warm Amber / Gold (decoupled from financial PnL green & red)
+ * Financial Semantics: Emerald (profit) & Rose (loss) + 4-step heatmap ramps
+ * Typography: Geist (UI) + JetBrains Mono (tabular numbers / dates)
+ */
+
+:root {
+  --radius: 0.5rem;
+
+  /* Light Mode — Warm Precision Paper */
+  --background: oklch(0.985 0.003 90);
+  --foreground: oklch(0.16 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.01 260);
+
+  /* Brand Accent — Warm Amber / Gold */
+  --primary: oklch(0.68 0.16 68);
+  --primary-foreground: oklch(0.14 0.02 60);
+
+  --secondary: oklch(0.945 0.005 90);
+  --secondary-foreground: oklch(0.22 0.01 260);
+  --muted: oklch(0.945 0.005 90);
+  --muted-foreground: oklch(0.48 0.012 260);
+  --accent: oklch(0.935 0.008 80);
+  --accent-foreground: oklch(0.18 0.01 260);
+  --destructive: oklch(0.56 0.21 20);
+  --destructive-foreground: oklch(0.98 0.005 20);
+
+  --border: oklch(0.895 0.006 90);
+  --input: oklch(0.895 0.006 90);
+  --ring: oklch(0.68 0.16 68);
+
+  /* Tenda Chart Tokens */
+  --chart-1: oklch(0.68 0.16 68);
+  --chart-2: oklch(0.58 0.15 162);
+  --chart-3: oklch(0.58 0.2 18);
+  --chart-4: oklch(0.54 0.13 240);
+  --chart-5: oklch(0.58 0.15 300);
+  --chart-grid: oklch(0.91 0.005 90);
+  --chart-axis: oklch(0.52 0.01 260);
+
+  /* Tenda Semantic PnL Layer (Decoupled from --primary) */
+  --pnl-profit: oklch(0.5 0.15 160);
+  --pnl-profit-soft: oklch(0.5 0.15 160 / 0.12);
+  --pnl-loss: oklch(0.53 0.21 18);
+  --pnl-loss-soft: oklch(0.53 0.21 18 / 0.12);
+  --pnl-neutral: oklch(0.5 0.01 260);
+
+  /* Tenda Heatmap Intensity Ramps (4 shades gain / 4 shades loss) */
+  --heatmap-empty: oklch(0.935 0.004 90);
+  --heatmap-gain-1: oklch(0.87 0.07 160);
+  --heatmap-gain-2: oklch(0.75 0.12 160);
+  --heatmap-gain-3: oklch(0.62 0.15 160);
+  --heatmap-gain-4: oklch(0.48 0.15 160);
+  --heatmap-loss-1: oklch(0.88 0.07 18);
+  --heatmap-loss-2: oklch(0.76 0.13 18);
+  --heatmap-loss-3: oklch(0.64 0.18 18);
+  --heatmap-loss-4: oklch(0.52 0.21 18);
+
+  /* Todo Category Semantic Badges */
+  --cat-research: oklch(0.5 0.14 235);
+  --cat-research-soft: oklch(0.5 0.14 235 / 0.12);
+  --cat-trade: oklch(0.62 0.15 68);
+  --cat-trade-soft: oklch(0.68 0.16 68 / 0.14);
+  --cat-edu: oklch(0.52 0.17 295);
+  --cat-edu-soft: oklch(0.52 0.17 295 / 0.12);
+}
+
+.dark {
+  /* Dark Mode (Default) — Terminal Pro Obsidian */
+  --background: oklch(0.145 0.007 260);
+  --foreground: oklch(0.955 0.004 90);
+  --card: oklch(0.182 0.008 260);
+  --card-foreground: oklch(0.955 0.004 90);
+  --popover: oklch(0.205 0.009 260);
+  --popover-foreground: oklch(0.955 0.004 90);
+
+  /* Brand Accent — Warm Amber / Gold */
+  --primary: oklch(0.79 0.155 75);
+  --primary-foreground: oklch(0.14 0.02 60);
+
+  --secondary: oklch(0.228 0.009 260);
+  --secondary-foreground: oklch(0.92 0.005 90);
+  --muted: oklch(0.218 0.008 260);
+  --muted-foreground: oklch(0.64 0.01 260);
+  --accent: oklch(0.245 0.012 75);
+  --accent-foreground: oklch(0.96 0.004 90);
+  --destructive: oklch(0.62 0.21 18);
+  --destructive-foreground: oklch(0.98 0.005 20);
+
+  --border: oklch(0.27 0.009 260);
+  --input: oklch(0.285 0.009 260);
+  --ring: oklch(0.79 0.155 75);
+
+  /* Tenda Chart Tokens */
+  --chart-1: oklch(0.79 0.155 75);
+  --chart-2: oklch(0.72 0.165 162);
+  --chart-3: oklch(0.66 0.21 18);
+  --chart-4: oklch(0.68 0.13 240);
+  --chart-5: oklch(0.7 0.15 300);
+  --chart-grid: oklch(0.245 0.008 260);
+  --chart-axis: oklch(0.56 0.01 260);
+
+  /* Tenda Semantic PnL Layer (Decoupled from --primary) */
+  --pnl-profit: oklch(0.74 0.17 160);
+  --pnl-profit-soft: oklch(0.74 0.17 160 / 0.14);
+  --pnl-loss: oklch(0.67 0.21 18);
+  --pnl-loss-soft: oklch(0.67 0.21 18 / 0.14);
+  --pnl-neutral: oklch(0.64 0.01 260);
+
+  /* Tenda Heatmap Intensity Ramps (4 shades gain / 4 shades loss) */
+  --heatmap-empty: oklch(0.235 0.008 260);
+  --heatmap-gain-1: oklch(0.32 0.075 160);
+  --heatmap-gain-2: oklch(0.45 0.115 160);
+  --heatmap-gain-3: oklch(0.59 0.15 160);
+  --heatmap-gain-4: oklch(0.73 0.175 160);
+  --heatmap-loss-1: oklch(0.33 0.085 18);
+  --heatmap-loss-2: oklch(0.45 0.135 18);
+  --heatmap-loss-3: oklch(0.57 0.18 18);
+  --heatmap-loss-4: oklch(0.67 0.215 18);
+
+  /* Todo Category Semantic Badges */
+  --cat-research: oklch(0.76 0.125 235);
+  --cat-research-soft: oklch(0.76 0.125 235 / 0.14);
+  --cat-trade: oklch(0.82 0.145 75);
+  --cat-trade-soft: oklch(0.79 0.155 75 / 0.14);
+  --cat-edu: oklch(0.77 0.14 295);
+  --cat-edu-soft: oklch(0.77 0.14 295 / 0.14);
+}
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: oklch(0.79 0.155 75 / 0.28);
+    color: var(--foreground);
+  }
+}
+
+/* Data / financial typography utility */
+.font-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars aligned to active theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
